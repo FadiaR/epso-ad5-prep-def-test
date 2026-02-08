@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPSO Digital Skills - Concours 1er Août 2026</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="eu-logo">EU</div>
+                    <div>
+                        <h1>EPSO Digital Skills</h1>
+                        <p class="subtitle">Concours: 1er Août 2026 • 60 min/jour</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="statsBtn" class="btn btn-secondary">📊 Stats</button>
+                    <button id="resetBtn" class="btn btn-ghost">🔄 Reset</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        
+        <!-- Countdown Section -->
+        <section class="card countdown-card" id="countdownSection">
+            <div class="countdown-header">
+                <span class="countdown-icon">🎯</span>
+                <div>
+                    <h2>Concours EPSO AD5</h2>
+                    <p class="countdown-date">1er Août 2026</p>
+                </div>
+            </div>
+            <div class="countdown-stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="daysLeft">174</div>
+                    <div class="stat-label">jours restants</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="hoursAvailable">174h</div>
+                    <div class="stat-label">heures dispo</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="totalQuestions">532</div>
+                    <div class="stat-label">questions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="questionsSeen">0</div>
+                    <div class="stat-label">questions vues</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Progress -->
+        <section class="card" id="dailySection">
+            <h3>⏱️ Pratique Aujourd'hui</h3>
+            <div class="daily-progress">
+                <div class="daily-stats">
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                    <div class="daily-goal">Objectif: 60 min</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="streak-info">
+                    <span>🔥 Streak: <strong id="streakDays">0</strong> jours</span>
+                    <span>🏆 Record: <strong id="bestStreak">0</strong> jours</span>
+                </div>
+            </div>
+            <div class="timer-controls">
+                <button id="startTimerBtn" class="btn btn-primary">▶️ Démarrer Timer</button>
+                <button id="pauseTimerBtn" class="btn btn-secondary" disabled>⏸️ Pause</button>
+                <button id="stopTimerBtn" class="btn btn-ghost" disabled>⏹️ Stop</button>
+                <button id="resetDayBtn" class="btn btn-ghost" title="Réinitialiser le timer d'aujourd'hui">🔄 Reset Jour</button>
+            </div>
+        </section>
+
+        <!-- Quick Start -->
+        <section class="card" id="quickStartSection">
+            <h3>🚀 Démarrage Rapide</h3>
+            <div class="quick-actions">
+                <button class="action-btn" id="practice20Btn">
+                    <span class="action-icon">💪</span>
+                    <span class="action-title">Pratique 20Q</span>
+                    <span class="action-desc">Session courte avec feedback</span>
+                </button>
+                <button class="action-btn" id="mockExamBtn">
+                    <span class="action-icon">📝</span>
+                    <span class="action-title">Mock Exam</span>
+                    <span class="action-desc">40Q • 30min • Conditions réelles</span>
+                </button>
+                <button class="action-btn" id="epsoOfficialBtn">
+                    <span class="action-icon">⭐</span>
+                    <span class="action-title">Questions EPSO</span>
+                    <span class="action-desc">5 questions officielles</span>
+                </button>
+                <button class="action-btn" id="reviewErrorsBtn">
+                    <span class="action-icon">🎯</span>
+                    <span class="action-title">Mes Erreurs</span>
+                    <span class="action-desc">Réviser mes fautes</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Custom Setup -->
+        <section class="card" id="setupSection">
+            <h3>⚙️ Session Personnalisée</h3>
+            <div class="setup-grid">
+                <div class="form-group">
+                    <label>Mode</label>
+                    <select id="modeSelect">
+                        <option value="practice">Entraînement (feedback immédiat)</option>
+                        <option value="exam">Examen (corrigé à la fin)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nombre de questions</label>
+                    <input type="number" id="numQuestions" min="5" max="532" value="20">
+                </div>
+                <div class="form-group">
+                    <label>Domaine</label>
+                    <select id="domainSelect">
+                        <option value="all">Tous les domaines</option>
+                        <option value="Information & data literacy">Information & data literacy</option>
+                        <option value="Communication & collaboration">Communication & collaboration</option>
+                        <option value="Digital content creation">Digital content creation</option>
+                        <option value="Safety">Safety</option>
+                        <option value="Problem solving">Problem solving</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Temps (minutes, 0 = illimité)</label>
+                    <input type="number" id="timeLimit" min="0" max="120" value="0">
+                </div>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="shuffleCheck" checked>
+                    Mélanger les questions
+                </label>
+                <label>
+                    <input type="checkbox" id="errorsOnlyCheck">
+                    Seulement mes erreurs
+                </label>
+            </div>
+            <button id="startCustomBtn" class="btn btn-primary btn-large">🚀 Démarrer Session</button>
+        </section>
+
+        <!-- Quiz Section (Hidden initially) -->
+        <section class="card quiz-section" id="quizSection" style="display: none;">
+            <div class="quiz-header">
+                <div class="quiz-progress">
+                    <span id="questionNumber">Question 1/20</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="quiz-timer" id="quizTimer" style="display: none;">30:00</div>
+            </div>
+            
+            <div class="question-meta">
+                <span class="domain-tag" id="domainTag">Safety</span>
+                <button id="flagBtn" class="btn-icon">🚩</button>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+
+            <div class="choices" id="choicesContainer"></div>
+
+            <div class="feedback" id="feedbackBox" style="display: none;"></div>
+
+            <div class="quiz-actions">
+                <button id="prevBtn" class="btn btn-secondary">⬅️ Précédent</button>
+                <button id="nextBtn" class="btn btn-primary">Suivant ➡️</button>
+                <button id="quitBtn" class="btn btn-ghost">❌ Quitter</button>
+            </div>
+        </section>
+
+        <!-- Results Section (Hidden initially) -->
+        <section class="card results-section" id="resultsSection" style="display: none;">
+            <h2>📊 Résultats</h2>
+            <div class="results-score" id="resultsScore"></div>
+            <div class="results-time" id="resultsTime"></div>
+            <div class="results-breakdown" id="resultsBreakdown"></div>
+            
+            <h3>📝 Revue des Réponses</h3>
+            <div class="results-review" id="resultsReview"></div>
+
+            <div class="results-actions">
+                <button id="newSessionBtn" class="btn btn-secondary">🔄 Nouvelle Session</button>
+                <button id="retryErrorsBtn" class="btn btn-primary">🎯 Refaire Erreurs</button>
+            </div>
+        </section>
+
+        <!-- Stats Modal (Hidden initially) -->
+        <div class="modal" id="statsModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📊 Vos Statistiques</h2>
+                    <button id="closeStatsBtn" class="btn-close">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalPracticeTime">0h</div>
+                            <div class="stat-label">Temps total</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalQuestionsDone">0</div>
+                            <div class="stat-label">Questions faites</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="avgScore">0%</div>
+                            <div class="stat-label">Score moyen</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="daysActive">0</div>
+                            <div class="stat-label">Jours de pratique</div>
+                        </div>
+                    </div>
+
+                    <h3>Par Domaine</h3>
+                    <div id="domainStats"></div>
+
+                    <h3>📅 Calendrier</h3>
+                    <div id="calendarView"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>EPSO Digital Skills • 532 Questions • Mode Offline • PWA</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
